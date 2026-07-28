@@ -459,6 +459,11 @@
     align-items: center;
     gap: 1.5rem;
     padding: 0.9rem 1.5rem;
+    transition: background-color 0.3s ease;
+  }
+
+  .site-nav.scrolled {
+    background: rgba(24, 16, 11, 0.45);
   }
 
   .nav-brand {
@@ -714,7 +719,7 @@
     const toggle = document.getElementById('themeToggle');
     const saved = localStorage.getItem('theme');
 
-    if (saved === 'dark') {
+    if (saved !== 'light') {
       root.setAttribute('data-theme', 'dark');
       toggle.textContent = '☀️';
     }
@@ -731,6 +736,21 @@
         localStorage.setItem('theme', 'dark');
       }
     });
+  })();
+
+  // 히어로 아래로 스크롤하면 GNB에 배경 추가
+  (function () {
+    const nav = document.querySelector('.site-nav');
+    const hero = document.querySelector('.hero, .page-banner');
+    if (!hero) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        nav.classList.toggle('scrolled', !entry.isIntersecting);
+      });
+    }, { rootMargin: '-72px 0px 0px 0px', threshold: 0 });
+
+    observer.observe(hero);
   })();
 
   // 스크롤 시 섹션 페이드인
