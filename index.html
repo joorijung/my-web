@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe L'Abri — 쉼이 있는 오두막</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+  @font-face {
+    font-family: 'LaundryGothic';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2403-2@1.0/TTLaundryGothicR.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'LaundryGothic';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2403-2@1.0/TTLaundryGothicB.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Thin.woff2') format('woff2');
+    font-weight: 100;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraLight.woff2') format('woff2');
+    font-weight: 200;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Light.woff2') format('woff2');
+    font-weight: 300;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraBold.woff2') format('woff2');
+    font-weight: 800;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Black.woff2') format('woff2');
+    font-weight: 900;
+    font-display: swap;
+  }
+
+  :root {
+    --ivory: #FAF5EC;
+    --ivory-soft: #F2E9DA;
+    --brown-dark: #3E2B23;
+    --brown: #6B4A3A;
+    --brown-soft: #9C7B62;
+    --accent: #B98058;
+    --shadow: rgba(62, 43, 35, 0.12);
+    --card-bg: #FFFFFF;
+  }
+
+  [data-theme="dark"] {
+    --ivory: #221812;
+    --ivory-soft: #2C1F17;
+    --brown-dark: #F3E8DA;
+    --brown: #D8C3AC;
+    --brown-soft: #B0937A;
+    --accent: #E2A468;
+    --shadow: rgba(0, 0, 0, 0.45);
+    --card-bg: #2C1F17;
+  }
+
+  body,
+  .card,
+  .status-badge,
+  .contact-list a,
+  .theme-toggle {
+    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--ivory);
+    color: var(--brown-dark);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    color: var(--brown-dark);
+    font-weight: 700;
+  }
+
+  .shop-name {
+    font-family: 'LaundryGothic', "Pretendard", sans-serif;
+  }
+
+  section {
+    padding: 5rem 1.5rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  section.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  section.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 92vh;
+    width: 100%;
+    max-width: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+      linear-gradient(180deg, rgba(28, 18, 12, 0.35) 0%, rgba(20, 12, 8, 0.72) 100%),
+      url('https://images.unsplash.com/photo-1631630259742-c0f0b17c6c10?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    padding: 2rem 1.5rem;
+  }
+
+  .hero .eyebrow {
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    color: #E8D9C3;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.6rem, 7vw, 4.2rem);
+    letter-spacing: 0.02em;
+    color: #FFF9F0;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .hero .tagline {
+    margin-top: 0.6rem;
+    font-size: clamp(1rem, 2.4vw, 1.25rem);
+    color: #F1E4D3;
+  }
+
+  .scroll-hint {
+    margin-top: 3.5rem;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    color: #F1E4D3;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+    animation: bob 2.2s ease-in-out infinite;
+  }
+
+  .scroll-hint:hover {
+    border-color: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  /* Story */
+  .story h2, .menu h2, .hours h2, .contact h2, .faq h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+  }
+
+  .story p {
+    font-size: 1.05rem;
+    color: var(--brown);
+  }
+
+  .story {
+    padding-bottom: 3rem;
+  }
+
+  .menu {
+    padding-top: 3rem;
+  }
+
+  .menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .menu-header h2 {
+    margin-bottom: 0;
+  }
+
+  .ghost-btn {
+    display: inline-block;
+    padding: 0.55rem 1.3rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    background: transparent;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .ghost-btn:hover {
+    background: var(--accent);
+    color: #241608;
+  }
+
+  /* Menu cards */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.6rem;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--ivory-soft);
+    border-radius: 18px;
+    padding: 2rem 1.6rem;
+    box-shadow: 0 10px 30px var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 36px var(--shadow);
+  }
+
+  .card .icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .card .price {
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+
+  .card p.desc {
+    font-size: 0.92rem;
+    color: var(--brown-soft);
+  }
+
+  /* Hours */
+  .hours {
+    text-align: center;
+    background: var(--ivory-soft);
+    max-width: none;
+    padding: 4.5rem 1.5rem;
+  }
+
+  .hours .inner {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .hours .time {
+    font-size: clamp(1.6rem, 4vw, 2.1rem);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--brown-dark);
+    margin-bottom: 0.6rem;
+  }
+
+  .hours .note {
+    color: var(--brown-soft);
+    font-size: 0.95rem;
+  }
+
+  /* Contact */
+  .contact {
+    text-align: center;
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .contact-list {
+    margin-top: 1.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .contact-list a {
+    text-decoration: none;
+    color: var(--brown-dark);
+    background: var(--card-bg);
+    border: 1px solid var(--ivory-soft);
+    padding: 0.8rem 1.4rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    box-shadow: 0 6px 18px var(--shadow);
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  .contact-list a:hover {
+    background: var(--brown-dark);
+    color: var(--ivory);
+  }
+
+  /* FAQ accordion */
+  .faq {
+    text-align: center;
+    padding-top: 3.5rem;
+  }
+
+  .faq-list {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .faq-item {
+    border: 1px solid var(--ivory-soft);
+    border-radius: 14px;
+    background: var(--card-bg);
+    overflow: hidden;
+    transition: background-color 0.4s ease, border-color 0.4s ease;
+  }
+
+  .faq-question {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 1.4rem;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--brown-dark);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .faq-icon {
+    flex-shrink: 0;
+    font-size: 1.2rem;
+    color: var(--accent);
+    transition: transform 0.3s ease;
+  }
+
+  .faq-item.open .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 1.4rem;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+  }
+
+  .faq-item.open .faq-answer {
+    max-height: 240px;
+    padding: 0 1.4rem 1.3rem;
+  }
+
+  .faq-answer p {
+    color: var(--brown);
+    font-size: 0.92rem;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    color: var(--brown-soft);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--ivory-soft);
+  }
+
+  /* Site nav */
+  .site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.9rem 1.5rem;
+  }
+
+  .nav-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #FFF9F0;
+    font-size: 1.05rem;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+
+  .brand-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.4rem;
+  }
+
+  .nav-links a {
+    position: relative;
+    color: #F1E4D3;
+    text-decoration: none;
+    font-size: 0.92rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .nav-links a:hover::after,
+  .nav-links a.active::after {
+    transform: scaleX(1);
+  }
+
+  /* Theme toggle */
+  .theme-toggle {
+    width: 40px;
+    height: 40px;
+    margin-left: auto;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFF9F0;
+    font-size: 1.05rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .theme-toggle:hover {
+    transform: scale(1.08);
+  }
+
+  /* Hero CTA */
+  .hero-cta {
+    margin-top: 1.6rem;
+    display: inline-block;
+    padding: 0.8rem 1.9rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #241608;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 0.95rem;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .hero-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+  }
+
+  @media (max-width: 720px) {
+    .cards {
+      grid-template-columns: 1fr;
+    }
+    section {
+      padding: 3.5rem 1.3rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-nav">
+    <a href="index.html" class="nav-brand shop-name">
+      <svg class="brand-icon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#FBF3E7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M70,10 C73,7 68,5 71,2"/>
+        <path d="M64,32 L64,16 L74,16 L74,24"/>
+        <path d="M16,48 C28,47 40,20 50,13 C60,20 73,47 85,48"/>
+        <path d="M13,51 C35,53 66,53 88,51"/>
+        <path d="M24,51 C23,64 23,78 25,86 L76,86 C78,78 78,64 77,51"/>
+        <path d="M44,86 L44,67 C44,61 57,61 57,67 L57,86"/>
+        <circle cx="34" cy="66" r="6"/>
+        <path d="M28,66 L40,66 M34,60 L34,72"/>
+        <path d="M8,87 C30,89 70,85 92,88"/>
+      </svg>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="active">홈</a>
+      <a href="menu.html">메뉴판</a>
+      <a href="gallery.html">갤러리</a>
+      <a href="subscribe.html">소식받기</a>
+    </nav>
+    <button id="themeToggle" class="theme-toggle" aria-label="다크 모드 전환">🌙</button>
+  </header>
+
+  <section class="hero" id="top">
+    <p class="eyebrow shop-name">Cafe L'Abri</p>
+    <h1 class="shop-name">카페 라브리</h1>
+    <p class="tagline">쉼이 있는 오두막, 서울대입구 작은 쉼터</p>
+    <a href="menu.html" class="hero-cta">메뉴판 보기 →</a>
+    <a href="#story" class="scroll-hint" aria-label="아래로 스크롤">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </a>
+  </section>
+
+  <section class="story reveal" id="story">
+    <h2>시작 이야기</h2>
+    <p>
+      서울대입구, 교회에서 운영하는 카페입니다. '오두막'이라는 이름 그대로,
+      지친 사람이 잠시 들어와 쉬어갈 수 있는 공간을 꿈꾸며 시작했습니다.
+      평일에는 학생들이 편하게 들어와 사장님, 직원과 대화를 나누며 쉼을 얻고,
+      자연스럽게 마음을 여는 곳이 되었으면 합니다. 주말에는 예배를 마친
+      사람들이 모이는 공간이기도 합니다.
+    </p>
+  </section>
+
+  <section class="menu reveal">
+    <div class="menu-header">
+      <h2>대표 메뉴</h2>
+      <a href="menu.html" class="ghost-btn">전체 메뉴 보기</a>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">☕</div>
+        <h3>아메리카노</h3>
+        <p class="price">3,000원</p>
+        <p class="desc">가장 기본이 되는 메뉴. 부담 없이 자주 찾을 수 있도록 합리적인 가격으로 정했습니다.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🌱</div>
+        <h3>작두콩 커피</h3>
+        <p class="price">3,000원</p>
+        <p class="desc">디카페인이 아닌 '무카페인'으로 준비했습니다. 저녁 늦게 오는 학생, 카페인에 예민한 손님도 편하게 머물다 갈 수 있어요.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🍮</div>
+        <h3>까눌레</h3>
+        <p class="price">2,000원</p>
+        <p class="desc">갈색의 은은한 색감이 카페 톤과 잘 어울려서 대표 디저트로 정했습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="hours reveal">
+    <div class="inner">
+      <h2>영업시간</h2>
+      <p class="time">월-토 08:00 – 19:00</p>
+      <p class="note">오후 7시 이후는 교회 모임 공간으로 사용됩니다</p>
+    </div>
+  </section>
+
+  <section class="contact reveal">
+    <h2>연락하기</h2>
+    <div class="contact-list">
+      <a href="mailto:hello@cafelabri.kr">✉️ hello@cafelabri.kr</a>
+      <a href="https://instagram.com/cafe_labri_snu" target="_blank" rel="noopener">📷 @cafe_labri_snu</a>
+      <a href="tel:02-880-1234">📞 02-880-1234</a>
+    </div>
+  </section>
+
+  <section class="faq reveal">
+    <h2>FAQ</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>카페 공간을 대여할 수 있나요?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>네, 저녁 7시 이후 교회 모임이 없는 날에는 소모임이나 클래스를 위해 공간을 대여해드리고 있어요.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>대여 신청은 어떻게 하나요?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>소식받기 페이지에 남겨주신 이메일이나 전화로 미리 연락 주시면, 가능한 날짜를 확인해서 안내해드려요.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>대여 가능한 시간과 인원은요?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>저녁 7시~9시, 최대 15명까지 이용하실 수 있어요.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>대여 비용은 얼마인가요?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>2시간 기준 3만원이고, 음료는 별도로 주문하실 수 있어요.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>예약을 취소하거나 변경하고 싶으면요?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>이용 하루 전까지 전화나 이메일로 알려주시면 자유롭게 변경・취소하실 수 있어요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 <span class="shop-name">Cafe L'Abri</span>. All rights reserved.</p>
+  </footer>
+
+<script>
+  // 다크 모드 토글
+  (function () {
+    const root = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    const saved = localStorage.getItem('theme');
+
+    if (saved === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      toggle.textContent = '☀️';
+    }
+
+    toggle.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        root.removeAttribute('data-theme');
+        toggle.textContent = '🌙';
+        localStorage.setItem('theme', 'light');
+      } else {
+        root.setAttribute('data-theme', 'dark');
+        toggle.textContent = '☀️';
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+  })();
+
+  // 스크롤 시 섹션 페이드인
+  (function () {
+    const sections = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    sections.forEach((section) => observer.observe(section));
+  })();
+
+  // FAQ 아코디언
+  (function () {
+    const items = document.querySelectorAll('.faq-item');
+
+    items.forEach((item) => {
+      const button = item.querySelector('.faq-question');
+
+      button.addEventListener('click', () => {
+        const wasOpen = item.classList.contains('open');
+
+        items.forEach((other) => {
+          other.classList.remove('open');
+          other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+        });
+
+        if (!wasOpen) {
+          item.classList.add('open');
+          button.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

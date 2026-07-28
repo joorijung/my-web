@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>갤러리 — Cafe L'Abri</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+  @font-face {
+    font-family: 'LaundryGothic';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2403-2@1.0/TTLaundryGothicR.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'LaundryGothic';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2403-2@1.0/TTLaundryGothicB.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraBold.woff2') format('woff2');
+    font-weight: 800;
+    font-display: swap;
+  }
+
+  :root {
+    --ivory: #FAF5EC;
+    --ivory-soft: #F2E9DA;
+    --brown-dark: #3E2B23;
+    --brown: #6B4A3A;
+    --brown-soft: #9C7B62;
+    --accent: #B98058;
+    --shadow: rgba(62, 43, 35, 0.12);
+    --card-bg: #FFFFFF;
+  }
+
+  [data-theme="dark"] {
+    --ivory: #221812;
+    --ivory-soft: #2C1F17;
+    --brown-dark: #F3E8DA;
+    --brown: #D8C3AC;
+    --brown-soft: #B0937A;
+    --accent: #E2A468;
+    --shadow: rgba(0, 0, 0, 0.45);
+    --card-bg: #2C1F17;
+  }
+
+  body,
+  .theme-toggle {
+    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--ivory);
+    color: var(--brown-dark);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    color: var(--brown-dark);
+    font-weight: 700;
+  }
+
+  .shop-name {
+    font-family: 'LaundryGothic', "Pretendard", sans-serif;
+  }
+
+  section {
+    padding: 5rem 1.5rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  section.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  section.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Site nav (shared with index.html / menu.html / subscribe.html) */
+  .site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.9rem 1.5rem;
+  }
+
+  .nav-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #FFF9F0;
+    font-size: 1.05rem;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+
+  .brand-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.4rem;
+  }
+
+  .nav-links a {
+    position: relative;
+    color: #F1E4D3;
+    text-decoration: none;
+    font-size: 0.92rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .nav-links a:hover::after,
+  .nav-links a.active::after {
+    transform: scaleX(1);
+  }
+
+  .theme-toggle {
+    width: 40px;
+    height: 40px;
+    margin-left: auto;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFF9F0;
+    font-size: 1.05rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .theme-toggle:hover {
+    transform: scale(1.08);
+  }
+
+  /* Page banner */
+  .page-banner {
+    min-height: 42vh;
+    width: 100%;
+    max-width: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+      linear-gradient(180deg, rgba(28, 18, 12, 0.45) 0%, rgba(20, 12, 8, 0.78) 100%),
+      url('https://images.unsplash.com/photo-1631630259742-c0f0b17c6c10?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    padding: 6.5rem 1.5rem 3rem;
+  }
+
+  .page-banner .eyebrow {
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    color: #E8D9C3;
+    margin-bottom: 1rem;
+  }
+
+  .page-banner h1 {
+    font-size: clamp(2.1rem, 5.5vw, 3rem);
+    color: #FFF9F0;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .page-banner .sub {
+    margin-top: 0.9rem;
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    color: #F1E4D3;
+  }
+
+  .back-link {
+    margin-top: 1.6rem;
+    display: inline-block;
+    color: #F1E4D3;
+    text-decoration: none;
+    font-size: 0.88rem;
+    border-bottom: 1px solid rgba(241, 228, 211, 0.5);
+    padding-bottom: 2px;
+  }
+
+  .back-link:hover {
+    border-color: #F1E4D3;
+  }
+
+  /* Section heading */
+  .gallery h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+  }
+
+  .section-desc {
+    color: var(--brown-soft);
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+  }
+
+  /* Gallery grid (masonry) */
+  .gallery-grid {
+    columns: 3 260px;
+    column-gap: 1.2rem;
+  }
+
+  .gallery-item {
+    break-inside: avoid;
+    margin-bottom: 1.2rem;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px var(--shadow);
+  }
+
+  .gallery-item img {
+    width: 100%;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.06);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    color: var(--brown-soft);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--ivory-soft);
+  }
+
+  @media (max-width: 720px) {
+    section {
+      padding: 3.5rem 1.3rem;
+    }
+    .gallery-grid {
+      columns: 2 160px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-nav">
+    <a href="index.html" class="nav-brand shop-name">
+      <svg class="brand-icon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#FBF3E7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M70,10 C73,7 68,5 71,2"/>
+        <path d="M64,32 L64,16 L74,16 L74,24"/>
+        <path d="M16,48 C28,47 40,20 50,13 C60,20 73,47 85,48"/>
+        <path d="M13,51 C35,53 66,53 88,51"/>
+        <path d="M24,51 C23,64 23,78 25,86 L76,86 C78,78 78,64 77,51"/>
+        <path d="M44,86 L44,67 C44,61 57,61 57,67 L57,86"/>
+        <circle cx="34" cy="66" r="6"/>
+        <path d="M28,66 L40,66 M34,60 L34,72"/>
+        <path d="M8,87 C30,89 70,85 92,88"/>
+      </svg>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">홈</a>
+      <a href="menu.html">메뉴판</a>
+      <a href="gallery.html" class="active">갤러리</a>
+      <a href="subscribe.html">소식받기</a>
+    </nav>
+    <button id="themeToggle" class="theme-toggle" aria-label="다크 모드 전환">🌙</button>
+  </header>
+
+  <section class="page-banner">
+    <p class="eyebrow shop-name">Cafe L'Abri</p>
+    <h1>갤러리</h1>
+    <p class="sub">오두막 카페의 순간들</p>
+    <a href="index.html" class="back-link">← 첫 화면으로</a>
+  </section>
+
+  <section class="gallery reveal">
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1631630259742-c0f0b17c6c10?auto=format&fit=crop&w=900&q=80" alt="장작 난로와 커피 머그가 있는 오두막 내부">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1724879703317-a2686a97f767?auto=format&fit=crop&w=900&q=80" alt="까눌레와 디저트가 진열된 쇼케이스">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1593443320739-77f74939d0da?auto=format&fit=crop&w=900&q=80" alt="라떼 아트가 올라간 커피 한 잔">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=80" alt="원목 테이블 위 프렌치프레스와 커피잔">
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 <span class="shop-name">Cafe L'Abri</span>. All rights reserved.</p>
+  </footer>
+
+<script>
+  // 다크 모드 토글 (다른 페이지와 동일한 localStorage 값 공유)
+  (function () {
+    const root = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    const saved = localStorage.getItem('theme');
+
+    if (saved === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      toggle.textContent = '☀️';
+    }
+
+    toggle.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        root.removeAttribute('data-theme');
+        toggle.textContent = '🌙';
+        localStorage.setItem('theme', 'light');
+      } else {
+        root.setAttribute('data-theme', 'dark');
+        toggle.textContent = '☀️';
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+  })();
+
+  // 스크롤 시 섹션 페이드인
+  (function () {
+    const sections = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    sections.forEach((section) => observer.observe(section));
+  })();
+</script>
+
+</body>
+</html>
